@@ -3,9 +3,14 @@
 *.exe
 *.out
 *.obj
+main
+main.exe
 
 # IDE and system
 .DS_Store
 .vscode/
 .idea/
 *.swp
+
+encoded.dat
+decoded.dat
