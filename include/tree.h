@@ -11,6 +11,7 @@ struct vertex{
     addresses adr;
     vertex* left;
     vertex* right;
+    vertex* mid = nullptr;
 
 };
 

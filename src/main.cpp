@@ -3,9 +3,9 @@
 #include "database.h"
 #include "list.h"
 #include "tree.h"
+#include "fano.h"
 
 int main() {
-    
     FILE *file = fopen("../data/testBase4.dat", "rb");
     if(file == NULL){
         std::cout << "Ошибка чтения файла\n";
@@ -104,5 +104,27 @@ int main() {
     memory_clear(head);
     delete[] index_array;
 
+    
+    std::cout << "\n________________________________________________\n";
+    std::cout << "\nРАБОТА ПО КОДИРОВАНИЮ ФАЙЛА\n";
+
+    int frequency[256] = {0};  
+    long long total_bytes = 0;
+
+    file_opening_to_binary("../data/testBase4.dat", frequency, total_bytes);
+
+    int unique_count = 0;
+    for(int i = 0; i < 256; i++) {
+        if(frequency[i] > 0) unique_count++;
+    }
+
+    FanoSymbol* symbols = prepare_alphabet(frequency, total_bytes, unique_count);
+    Fano(symbols, 0, unique_count - 1, 0); 
+    print_fano_table(symbols, unique_count);
+
+    encode_file("../data/testBase4.dat", "../data/encoded.dat", 
+    symbols, unique_count, total_bytes);
+
+    delete[] symbols;
     return 0;
 }
